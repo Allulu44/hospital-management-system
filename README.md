@@ -1,2 +1,109 @@
-# hospital-management-system
-Bilingual (Arabic/English) hospital management system: patients, appointments, NPHIES-ready insurance, secure audit trail.
+# Hospital Management System (HMS)
+
+A complete, bilingual (Arabic/English) hospital management system for multi-branch healthcare groups in Saudi Arabia.
+It covers the daily work of reception, doctors, nurses, medical records and the privacy office, with security built for sensitive health data.
+
+> **Note:** the source code is private. This repository shows the system's features, architecture and screens.
+> All screenshots use synthetic (made-up) data only. A live demo is available on request.
+
+---
+
+## Features
+
+### Patients
+- Registration with exact and near-duplicate detection
+- Search by Arabic or English name, file number or date of birth
+- Patient summary with masked ID numbers, visit history and change history
+- Merging duplicate records across branches
+- Consents per purpose, with withdrawal
+
+### Appointments
+- Booking calendar with Gregorian and Hijri dates
+- Protection against double booking, with the nearest free times offered
+- Daily clinic list: arrival, check-in, start, completion and no-show
+- Follow-up booking by doctors for their own patients
+- Clinic schedules and daily overbooking limits
+
+### Insurance
+- Patient coverage and payers
+- NPHIES-ready eligibility checks
+
+### Data
+- CSV and Excel imports (patients, coverage, appointments, staff) with column mapping, row validation and rollback
+- Exports in CSV, Excel, PDF and FHIR, with approval for any file that holds personal data
+- The patient record as PDF or FHIR
+
+### Security and privacy
+- Sign-in with OIDC and multi-factor authentication
+- Role-based access by branch and department (reception, doctor, nurse, department head, medical records, privacy office)
+- PostgreSQL row-level security as a second line of defense
+- Field-level encryption for ID numbers, contacts and insurance numbers
+- Emergency "break-the-glass" access: time-limited, with a reason, and reviewed afterwards
+- An immutable audit trail of every read and change, and a patient access report
+- Designed for the Saudi Personal Data Protection Law (PDPL) and NCA cybersecurity controls
+
+### Interface
+- Arabic (right to left) and English (left to right)
+- Light and dark themes, responsive on desktop and phone
+- Accessibility checked against WCAG
+- A home screen for each role
+
+---
+
+## Architecture
+
+A five-layer architecture where each layer calls only the one below it, enforced on every build:
+
+1. **Presentation:** React web app and the REST API
+2. **Application:** use cases and workflows
+3. **Domain:** business rules, free of framework and database code
+4. **Data access:** repositories, caching, imports and exports
+5. **Infrastructure:** database, storage, queue, logging and integrations
+
+The API follows an OpenAPI 3.1 contract with 80 operations, and the web app talks to it only through a client generated from that contract.
+
+---
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Language | TypeScript |
+| Backend | Node.js, Fastify |
+| Frontend | React 19, Vite, TanStack Query, i18next, React Aria |
+| Database | PostgreSQL 16 |
+| Testing | Playwright, axe, k6, OWASP ZAP |
+| CI | GitHub Actions |
+| Cloud | AWS: ECS Fargate, Aurora PostgreSQL, S3, KMS, WAF |
+| Infrastructure | Terraform |
+
+---
+
+## Quality
+
+- 350+ automated tests: unit, integration, end-to-end, accessibility, load and security scans
+- Every API response documented in the contract is covered by a test
+- Load tests keep the main screens under 300 ms (p95)
+- All checks run on every change in GitHub Actions
+
+---
+
+## Screenshots
+
+| Patient search | Patient summary |
+|---|---|
+| ![Patient search](screenshots/patient-search.png) | ![Patient summary](screenshots/patient-summary.png) |
+
+| Booking calendar | Daily clinic list |
+|---|---|
+| ![Booking calendar](screenshots/booking.png) | ![Daily clinic list](screenshots/day-list.png) |
+
+| Emergency access | Import wizard |
+|---|---|
+| ![Emergency access](screenshots/emergency-access.png) | ![Import wizard](screenshots/import.png) |
+
+---
+
+## Author
+
+**Allulu Almutairi** · [LinkedIn](https://www.linkedin.com/in/allulu-almutairi-739309239)
