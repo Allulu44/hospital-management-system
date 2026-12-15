@@ -90,17 +90,19 @@ The API follows an OpenAPI 3.1 contract with 80 operations, and the web app talk
 
 ## Screenshots
 
-| Patient search | Patient summary |
-|---|---|
-| ![Patient search](screenshots/patient-search.png) | ![Patient summary](screenshots/patient-summary.png) |
+All screenshots use synthetic (made-up) data, shown in Arabic.
 
-| Booking calendar | Daily clinic list |
+| NPHIES eligibility check | Adding insurance coverage |
 |---|---|
-| ![Booking calendar](screenshots/booking.png) | ![Daily clinic list](screenshots/day-list.png) |
+| ![NPHIES eligibility check](screenshots/nphies-eligibility.png) | ![Adding insurance coverage](screenshots/add-coverage.png) |
 
-| Emergency access | Import wizard |
+| Import wizard: column mapping | Export request with approval |
 |---|---|
-| ![Emergency access](screenshots/emergency-access.png) | ![Import wizard](screenshots/import.png) |
+| ![Import wizard](screenshots/import-mapping.png) | ![Export request](screenshots/export.png) |
+
+| Patient access report | Audit log search |
+|---|---|
+| ![Patient access report](screenshots/access-report.png) | ![Audit log search](screenshots/audit-search.png) |
 
 ---
 
