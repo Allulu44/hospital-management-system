@@ -1,6 +1,8 @@
-# Hospital Management System (HMS)
+# Wasl (وصل) – Hospital Management System
 
-A complete, bilingual (Arabic/English) hospital management system for multi-branch healthcare groups in Saudi Arabia.
+![Wasl home page](screenshots/home-desktop.png)
+
+Wasl is a complete, bilingual (Arabic/English) hospital management system for multi-branch healthcare groups in Saudi Arabia.
 It covers the daily work of reception, doctors, nurses, medical records and the privacy office, with security built for sensitive health data.
 
 > **Note:** the source code is private. This repository shows the system's features, architecture and screens.
@@ -43,6 +45,7 @@ It covers the daily work of reception, doctors, nurses, medical records and the 
 - Designed for the Saudi Personal Data Protection Law (PDPL) and NCA cybersecurity controls
 
 ### Interface
+- A public home page and a short animated intro, with sign-in from the top bar
 - Arabic (right to left) and English (left to right)
 - Light and dark themes, responsive on desktop and phone
 - Accessibility checked against WCAG
@@ -64,6 +67,23 @@ The API follows an OpenAPI 3.1 contract with 80 operations, and the web app talk
 
 ---
 
+## Deployment on AWS
+
+The whole infrastructure is written as code in Terraform, ready to deploy:
+
+- Separate dev, staging and production environments, plus security, logging, shared and backup accounts
+- A private network across three availability zones, with a network firewall and a web application firewall
+- API and background workers on ECS Fargate, with autoscaling and blue/green releases that roll back on their own
+- Aurora PostgreSQL across availability zones, encrypted, with point-in-time recovery and backups copied to a separate account
+- A separate encryption key for each purpose, and secrets kept in AWS Secrets Manager
+- Data kept inside the approved region, enforced by organization policies
+- A deploy pipeline in GitHub Actions with no stored keys: build, security scan, database migrations, then dev → staging → production
+- A runbook for deploys, rollbacks, database restores, key rotation, scaling and incidents, with a monthly cost estimate
+
+Every infrastructure change is checked automatically (format, validation, plan tests, tflint and 1,000+ checkov security checks).
+
+---
+
 ## Tech stack
 
 | Area | Technology |
@@ -73,8 +93,8 @@ The API follows an OpenAPI 3.1 contract with 80 operations, and the web app talk
 | Frontend | React 19, Vite, TanStack Query, i18next, React Aria |
 | Database | PostgreSQL 16 |
 | Testing | Playwright, axe, k6, OWASP ZAP |
-| CI | GitHub Actions |
-| Cloud | AWS: ECS Fargate, Aurora PostgreSQL, S3, KMS, WAF |
+| CI/CD | GitHub Actions, Docker |
+| Cloud | AWS: ECS Fargate, Aurora PostgreSQL, ElastiCache, S3, CloudFront, KMS, WAF, CodeDeploy |
 | Infrastructure | Terraform |
 
 ---
@@ -92,6 +112,10 @@ The API follows an OpenAPI 3.1 contract with 80 operations, and the web app talk
 
 All screenshots use synthetic (made-up) data, shown in Arabic.
 
+| Intro | Home page on a phone |
+|---|---|
+| ![Intro](screenshots/intro.png) | ![Home page on a phone](screenshots/home-phone.png) |
+
 | NPHIES eligibility check | Adding insurance coverage |
 |---|---|
 | ![NPHIES eligibility check](screenshots/nphies-eligibility.png) | ![Adding insurance coverage](screenshots/add-coverage.png) |
@@ -103,6 +127,13 @@ All screenshots use synthetic (made-up) data, shown in Arabic.
 | Patient access report | Audit log search |
 |---|---|
 | ![Patient access report](screenshots/access-report.png) | ![Audit log search](screenshots/audit-search.png) |
+
+---
+
+## Status
+
+- **Phase 1 complete:** patients, appointments, insurance, imports and exports, audit, the public home page, tests and AWS deployment.
+- **Next, phase 2:** billing and NPHIES claims, ZATCA e-invoicing, the clinical record, laboratory and pharmacy.
 
 ---
 
