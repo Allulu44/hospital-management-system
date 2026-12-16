@@ -5,7 +5,7 @@
 Wasl is a complete, bilingual (Arabic/English) hospital management system for multi-branch healthcare groups in Saudi Arabia.
 It covers the daily work of reception, doctors, nurses, medical records and the privacy office, with security built for sensitive health data.
 
-> **Note:** the source code is private. This repository shows the system's features and screens.
+> **Note:** the source code is private. This repository shows the system's features, architecture and screens.
 > All screenshots use synthetic (made-up) data only. A live demo is available on request.
 
 ---
@@ -31,15 +31,18 @@ It covers the daily work of reception, doctors, nurses, medical records and the 
 - NPHIES-ready eligibility checks
 
 ### Data
-- Bring in data from older systems using CSV and Excel files, with every row checked before saving
-- Export reports and patient records in Excel, PDF and FHIR, with approval for any file that holds personal data
+- CSV and Excel imports (patients, coverage, appointments, staff) with column mapping, row validation and rollback
+- Exports in CSV, Excel, PDF and FHIR, with approval for any file that holds personal data
+- The patient record as PDF or FHIR
 
 ### Security and privacy
-- Secure sign-in with multi-factor authentication
-- Each staff member sees only what their role and branch allow
-- Sensitive data is encrypted, and every access is recorded
-- Emergency access for urgent cases, reviewed afterwards
-- Built for the Saudi Personal Data Protection Law (PDPL)
+- Sign-in with OIDC and multi-factor authentication
+- Role-based access by branch and department (reception, doctor, nurse, department head, medical records, privacy office)
+- PostgreSQL row-level security as a second line of defense
+- Field-level encryption for ID numbers, contacts and insurance numbers
+- Emergency "break-the-glass" access: immediate, time-limited, with a reason, and reviewed afterwards
+- An immutable audit trail of every read and change, and a patient access report
+- Designed for the Saudi Personal Data Protection Law (PDPL) and NCA cybersecurity controls
 
 ### Interface
 - A public home page and a short animated intro, with sign-in from the top bar
@@ -50,22 +53,52 @@ It covers the daily work of reception, doctors, nurses, medical records and the 
 
 ---
 
-## Deployment
+## Architecture
 
-Ready to deploy on AWS, with separate test and production environments, automatic backups and an automated release pipeline.
+- A layered design that keeps the interface, business rules and data separate, so each part can change without breaking the others
+- A documented API contract that the web app follows exactly
+- Built to serve many branches from one system, with each branch's data kept apart
+
+---
+
+## Deployment on AWS
+
+The whole infrastructure is written as code in Terraform, ready to deploy:
+
+- Separate dev, staging and production environments, plus security, logging, shared and backup accounts
+- A private network across three availability zones, with a network firewall and a web application firewall
+- API and background workers on ECS Fargate, with autoscaling and blue/green releases that roll back on their own
+- Aurora PostgreSQL across availability zones, encrypted, with point-in-time recovery and backups copied to a separate account
+- A separate encryption key for each purpose, and secrets kept in AWS Secrets Manager
+- Data kept inside the approved region, enforced by organization policies
+- A deploy pipeline in GitHub Actions with no stored keys: build, security scan, database migrations, then dev → staging → production
+- A runbook for deploys, rollbacks, database restores, key rotation, scaling and incidents, with a monthly cost estimate
+
+Every infrastructure change is checked automatically (format, validation, plan tests, tflint and 1,000+ checkov security checks).
 
 ---
 
 ## Tech stack
 
-TypeScript · React · Node.js · PostgreSQL · Docker · Terraform · AWS · GitHub Actions
+| Area | Technology |
+|---|---|
+| Language | TypeScript |
+| Backend | Node.js, Fastify |
+| Frontend | React 19, Vite, TanStack Query, i18next, React Aria |
+| Database | PostgreSQL 16 |
+| Testing | Playwright, axe, k6, OWASP ZAP |
+| CI/CD | GitHub Actions, Docker |
+| Cloud | AWS: ECS Fargate, Aurora PostgreSQL, ElastiCache, S3, CloudFront, KMS, WAF, CodeDeploy |
+| Infrastructure | Terraform |
 
 ---
 
 ## Quality
 
-- 350+ automated tests, run on every change
-- Checked for accessibility, speed and security
+- 350+ automated tests: unit, integration, end-to-end, accessibility, load and security scans
+- Every API response documented in the contract is covered by a test
+- Load tests keep the main screens under 300 ms (p95)
+- All checks run on every change in GitHub Actions
 
 ---
 
