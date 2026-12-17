@@ -26,9 +26,20 @@ It covers the daily work of reception, doctors, nurses, medical records and the 
 - Follow-up booking by doctors for their own patients
 - Clinic schedules and daily overbooking limits
 
-### Insurance
-- Patient coverage and payers
-- NPHIES-ready eligibility checks
+### Clinical record
+- Walk-in visits, vital signs with trend charts, and diagnoses coded in ICD-10-AM
+- Clinical notes with autosaved drafts, signing with a second identity check, and addenda
+- Allergies and problem list, visible to treating clinicians across branches
+- Recording an allergy at any branch ends "no known allergies" everywhere
+- Patient documents such as consent forms, checked before they are stored
+
+### Insurance, billing and NPHIES claims
+- Patient coverage, payers and NPHIES eligibility checks
+- Price lists and payer contracts, with co-pay caps
+- Visit charges, patient and payer invoices, payments and credit notes, with gap-free invoice numbers
+- Pre-authorizations and claims sent as FHIR R4 messages, with SBS service codes required
+- Claim tracking by stage, rejection reasons, information requests and resubmission
+- Every claim message is checked with the official FHIR validator in CI
 
 ### Data
 - CSV and Excel imports (patients, coverage, appointments, staff) with column mapping, row validation and rollback
@@ -37,7 +48,7 @@ It covers the daily work of reception, doctors, nurses, medical records and the 
 
 ### Security and privacy
 - Sign-in with OIDC and multi-factor authentication
-- Role-based access by branch and department (reception, doctor, nurse, department head, medical records, privacy office)
+- Role-based access by branch and department (reception, doctor, nurse, department head, medical records, privacy office, billing, claims and finance)
 - PostgreSQL row-level security as a second line of defense
 - Field-level encryption for ID numbers, contacts and insurance numbers
 - Emergency "break-the-glass" access: immediate, time-limited, with a reason, and reviewed afterwards
@@ -127,7 +138,7 @@ All screenshots use synthetic (made-up) data, shown in Arabic.
 ## Status
 
 - **Phase 1 complete:** patients, appointments, insurance, imports and exports, audit, the public home page, tests and AWS deployment.
-- **Next, phase 2:** billing and NPHIES claims, ZATCA e-invoicing, the clinical record, laboratory and pharmacy.
+- **Phase 2 in progress:** the clinical record and billing with NPHIES claims are complete. Next: ZATCA e-invoicing, laboratory and pharmacy.
 
 ---
 
