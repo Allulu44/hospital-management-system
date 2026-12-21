@@ -41,6 +41,14 @@ It covers the daily work of reception, doctors, nurses, medical records and the 
 - Claim tracking by stage, rejection reasons, information requests and resubmission
 - Every claim message is checked with the official FHIR validator in CI
 
+### ZATCA e-invoicing (FATOORA phase 2)
+- Every invoice and credit note becomes a ZATCA e-invoice: UBL 2.1 XML, hash-chained per branch, signed with ECDSA (secp256k1) and carrying the QR code
+- Payer (B2B) invoices are cleared before they are shared; patient (B2C) invoices are reported within seconds, well inside ZATCA's 24 hours
+- VAT decided line by line from a rule table: 15% standard, zero rate for citizens and for qualifying medicines, with ZATCA exemption codes
+- One e-invoicing unit per branch, onboarded with the FATOORA OTP; signing keys never leave AWS KMS
+- ZATCA status and e-invoicing units screens, with XML and PDF/A-3 downloads
+- Every sample e-invoice is checked against the UBL 2.1 schemas in CI
+
 ### Data
 - CSV and Excel imports (patients, coverage, appointments, staff) with column mapping, row validation and rollback
 - Exports in CSV, Excel, PDF and FHIR, with approval for any file that holds personal data
@@ -106,10 +114,11 @@ Every infrastructure change is checked automatically (format, validation, plan t
 
 ## Quality
 
-- 350+ automated tests: unit, integration, end-to-end, accessibility, load and security scans
+- 500+ automated tests: unit, integration, end-to-end, accessibility, load and security scans, plus manual testing
 - Every API response documented in the contract is covered by a test
 - Load tests keep the main screens under 300 ms (p95)
-- All checks run on every change in GitHub Actions
+- Eight automated checks run on every change in GitHub Actions
+- No known vulnerabilities in production dependencies (`pnpm audit`)
 
 ---
 
@@ -138,7 +147,8 @@ All screenshots use synthetic (made-up) data, shown in Arabic.
 ## Status
 
 - **Phase 1 complete:** patients, appointments, insurance, imports and exports, audit, the public home page, tests and AWS deployment.
-- **Phase 2 in progress:** the clinical record and billing with NPHIES claims are complete. Next: ZATCA e-invoicing, laboratory and pharmacy.
+- **Phase 2 in progress:** the clinical record, billing with NPHIES claims and ZATCA e-invoicing are complete. Next: laboratory and pharmacy.
+- **Handoff ready:** due diligence summary and handoff runbook prepared for buyers.
 
 ---
 
