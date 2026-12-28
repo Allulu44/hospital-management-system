@@ -150,7 +150,6 @@ All screenshots use synthetic (made-up) data, shown in Arabic.
 
 - **Phase 1 complete:** patients, appointments, insurance, imports and exports, audit, the public home page, tests and AWS deployment.
 - **Phase 2 in progress:** the clinical record, billing with NPHIES claims and ZATCA e-invoicing are complete. Next: laboratory and pharmacy.
-- **Handoff ready:** due diligence summary and handoff runbook prepared for buyers.
 
 ---
 
