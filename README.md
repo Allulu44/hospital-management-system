@@ -2,11 +2,13 @@
 
 ![Wasl home page](screenshots/home-desktop.png)
 
-Wasl is a complete, bilingual (Arabic/English) hospital management system for multi-branch healthcare groups in Saudi Arabia.
+Wasl is a bilingual (Arabic/English) hospital management system prototype for multi-branch healthcare groups in Saudi Arabia.
 It covers the daily work of reception, doctors, nurses, medical records and the privacy office, with security built for sensitive health data.
 
 > **Note:** the source code is private. This repository shows the system's features, architecture and screens.
 > All screenshots use synthetic (made-up) data only. A live demo is available on request.
+
+**How it was built:** I directed AI coding tools to write the code and automated tests, planned the phases, and tested the system manually.
 
 ---
 
